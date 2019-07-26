@@ -31,7 +31,7 @@ El divisor de frecuencia nos genera un reloj de 200ms, y este reloj lo usamos en
 
 Como se menciono anteriormente aunque la descripcion de los modulos se realizo en Verilog, la implementacion del SoC se realizo en python, 
 
-
+![](https://scontent-atl3-1.xx.fbcdn.net/v/t1.0-9/67396247_10219710529498450_7138476658041815040_n.jpg?_nc_cat=101&_nc_oc=AQniQjoU03ep9xnKk0d_R4KuIOM22LDnaWzL-fUAcpEN9sO7zem__d1uvFcc0cjZJ_w&_nc_ht=scontent-atl3-1.xx&oh=bf8d2a730ba6652a50ff987356819307&oe=5DA6AE71)
 
 
 
