@@ -29,14 +29,21 @@ El divisor de frecuencia nos genera un reloj de 200ms, y este reloj lo usamos en
 
 ## IMPLEMENTACIóN DEL SoC
 
-Como se menciono anteriormente aunque la descripcion de los modulos se realizo en Verilog, la implementacion del SoC se realizo en python, 
+Como se menciono anteriormente aunque la descripcion de los modulos se realizo en Verilog, la implementacion del SoC se realizo en python, por medio de la herramienta de Litex, la cual se encarga de enlazar nuestras señales digitales a registros, estos registros serán guardados en la memoria de nuestro microprocesador el cual es el LM32, y estos registros a su vez harán uso del bus whisbone para comunicarse entre procesador, y perifericos. La combinación entre programacion y hardware conforman el siguiente SoC.
 
 ![](https://scontent-atl3-1.xx.fbcdn.net/v/t1.0-9/67396247_10219710529498450_7138476658041815040_n.jpg?_nc_cat=101&_nc_oc=AQniQjoU03ep9xnKk0d_R4KuIOM22LDnaWzL-fUAcpEN9sO7zem__d1uvFcc0cjZJ_w&_nc_ht=scontent-atl3-1.xx&oh=bf8d2a730ba6652a50ff987356819307&oe=5DA6AE71)
 
+En software se define la interacción entre botones y audio, ya que cada boton emite una interrupción la cual cambia la frecuencia de la señal que suena, para los botones asignamos la posicion '8', de nuestro registro de 32 interrupciones, y para el audio la '7'. Para el audio la interrupción se encarga de cambiar el valor de los datos tramitidos a traves de iData por medio de una variable de nombre dataA, y en caso de las interrupciones para los botones se encarga de cambiar el estado de una variable de nombre state_player, esta variable state_player se encarga de modificar la frecuencia de reproduccion del dataA, la variable state_player no está sola, ya que se encarga hacer uso de una funcion llamada wait_ms, la cual usa el timer, como un reloj para contar en milisegundos, a partir de esta funcion state_player mantiene los valores de dataA, lo cual al final nos representa un cambio en la frecuencia. Los botones tienen ofrecen cuatro distintas posibilidades.
 
+1: Pausa,dataA=0x00000000 por tiempo indefinido, hasta que se oprima otro boton.
 
+2: Pausa,dataA=0x00000000 y dataA=0x7FFF7FFF por 2500 us cada uno, lo cual en terminos de frecuencia es una onda de 200 hz, hasta que se oprima otro boton.
 
+3: Pausa,dataA=0x00000000 y dataA=0x7FFF7FFF por 5000 us cada uno, lo cual en terminos de frecuencia es una onda de 100 hz, hasta que se oprima otro boton.
 
+4: Pausa,dataA=0x00000000 y dataA=0x7FFF7FFF por 7500 us cada uno, lo cual en terminos de frecuencia es una onda de 66,67 hz, hasta que se oprima otro boton.
+
+Estas frecuencias pueden ser cambiadas facilmente por cualquier futuro usuario, dentro de la carpeta de software se encuentran, en el archivo main.c, si cambia la cantidad de espera en us obtendra distintas frecuencias, ejemplo para una espera de 100 us, obtendra una frecuencia de 10kHz y para una de 1000 us obtendra una de 1kHz
 
 
 
