@@ -18,12 +18,25 @@ Para la transmision de los datos enviamos los primeros 16 bits por un canal y lo
 ![](https://scontent-atl3-1.xx.fbcdn.net/v/t1.0-9/67360256_10219710407975412_2511686261836611584_n.jpg?_nc_cat=109&_nc_oc=AQndK6x0EbAHXmaR0PRoS_ZNUOUuANFx5Qu71Dxpan6v18Jn73hW5W3xcskALv73kFs&_nc_ht=scontent-atl3-1.xx&oh=33e49010be2cb1c76620c8eb4eb7e61d&oe=5DA9605A)
 
 
+#### Enable & Bussy
+
+Enable: Este registro de 1 bit se encarga de habilitar o deshabilitar el modulo.
+
+Bussy: Este registro se muestra el modulo como ocupado mientras no este en flanco en flanco de bajada del Wselect, aprovecha esta señal para ponerse en alto o bajo.
+
+#### Counter Shift Register
+
+A partir del divisor de frecuencia, se recorre la iData con este shift register, y se sacara bit a bit por el i2sbitData cada uno de los datos de reproducción a una frecuencia aceptable para el modulo de audio(i2s). Ademas de este mismo se genera una señal Wselec correspondiente 1, durante la mitad de su ciclo, y a 0 durante la otra mitad del ciclo.
+
+
 ### GPI - BOTONES
+
 Emplearemos para nuestro proyecto únicamente entradas por esta razón el protocolo es GPI y no GPIO. Nuestras entradas serán cuatro botones, tres serán para reproducir una onda cuadrada con diferente frecuencia y el último será para pausar la reproducción.
 
 Este módulo está compuesto de tres partes, un divisor de frecuencia, un submódulo para controlar el efecto de rebote de los botones y el módulo general donde se definen las entradas del módulo (nuestros cuatro botones) y las salidas que son cuatro registros destinados a realizar interrupciones para realizar el cambio entre las diferentes señales o pausar la reproducción. Dichas interrupciones serán explicadas más a fondo en la implementación del SoC.
 
 El divisor de frecuencia nos genera un reloj de 200ms, y este reloj lo usamos en el módulo antirrebote para saber si se hemos oprimido un botón o si fue un error, el módulo antirrebote emplea dos flip-flops para almacenar en un registro si oprimimos el botón, espera 200ms y toma el nuevo valor del registro, si ambos valores son iguales significa que se ha oprimido el boton, pero si por el contrario son diferentes se asume que el boton no fue oprimido.
+
 ![](https://scontent-atl3-1.xx.fbcdn.net/v/t1.0-9/67403286_10219710374374572_3264551147871928320_n.jpg?_nc_cat=101&_nc_oc=AQkaFyiIYnEHkMmXV3IBG5-KXEzKd5YjIETuJeA9CormK_L2u2MkuU9LhK1xAU9EtGI&_nc_ht=scontent-atl3-1.xx&oh=700012ba00e24da3334f355d945d642d&oe=5DE4C5F3)
 
 
